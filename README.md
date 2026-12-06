@@ -1,19 +1,22 @@
 # Shopping-List-Manager
-A command-line application for creating and modifying a shopping list. It uses a `shopping list` class to keep the data and logic running together, and saves every change into a JSON file.
+A command-line application for creating and modifying a shopping list. It uses a `Cart` class to keep the data and logic running together, and saves every change into a JSON file.
 
-After building a function-based project, I rebuilt the same JSON-CRUD idea around a class.
+This is the second project in a pair. I first built [User Configuration Manager](https://github.com/DjWozz/User-Configuration-Manager) with plain functions, then rebuilt the same load/edit/save idea around a class.
 
 ## Features
 
-- Add, update, delete, view(the full list or a single item) and clear a list from a single menu.
-- Saves changes as soon as they are made.
-- Input is cleaned up (whitespace trimmed and case-insensitive keys)
-- Uses an empty list if the file is missing or corrupted
-- Blank or negative values are not accepted.
+- Add, update, remove and clear items from a single menu
+- View the whole list or a single item
+- Saves automatically after every change
+- Item names are cleaned up (whitespace trimmed, case-insensitive), so `"  Apple "` and `"apple"` are the same item
+- Rejects blank item names and amounts that are not positive whole numbers
+- Starts with an empty list if the save file is missing or corrupted
 
 ## Requirements:
 
-- Python 3.8 or newer (doesn't require any external package)
+- Python 3.8 or newer
+
+It doesn't require any external package (pytest is only needed for the tests)
 
 ## How to run
 
@@ -21,7 +24,7 @@ After building a function-based project, I rebuilt the same JSON-CRUD idea aroun
 python shopping_list.py
 ```
 
-The first run creates `shopping_list.json` in the same folder, starting with an empty list (dictionary)
+The first save creates `list.json` in the same folder, starting with an empty list (dictionary)
 
 ## Example session
 
@@ -38,9 +41,7 @@ Pick an option: 1
 Enter an item to add: Apple
 Pick an amount: 5
 apple added successfully at the amount of 5.
-```
-```text
---Shopping List Maker--
+(menu repeats)
 1 - Add an item
 2 - Remove an item
 3 - View an item
@@ -56,7 +57,9 @@ apple removed successfully.
 ## How it works
 
 - The list is stored by (item, amount) as key-value pairs inside a dictionary in the `Cart` class.
-- Load_list() reads `shopping_list.json` at start, save_list() saves the list and is called at every option.
+- Every `Cart` method that takes an item name passes it through `normalize()`, so the cleanup can't be forgotten.
+- `Cart.load()` reads `list.json` at start, `Cart.save()` saves the list and is called at every change.
+- `main()` only handles input and output. The list logic lives in the class, which keeps it easy to test.
 
 ## Running the tests
 
@@ -65,9 +68,14 @@ pip install pytest
 python -m pytest
 ```
 
-- Test suite written with AI assistance (Claude) and reviewed and extended by me.
+Run the commands from the project folder. The tests use a temporary file, so they never touch your real `list.json`.
 
+## Credits
+
+The test suite was written with AI assistance (Claude) and reviewed and extended by me.
 
 ## Possible improvements:
-- A more interactive and visual menu.
-- Better error handling in the methods `Cart` class methods.
+- Make the `Cart` methods safe on their own: `remove()` currently raises a `KeyError` for a missing item and `add()` silently overwrites, because `main()` does the checking.
+- Check that the loaded JSON is a dictionary before using it.
+- Add tests for the menu in `main()`.
+- A more polished menu (for example with the `rich` library).
