@@ -1,4 +1,4 @@
-# Shopping-List-Manager
+# Shopping-List-Maker
 A command-line application for creating and modifying a shopping list. It uses a `Cart` class to keep the data and logic running together, and saves every change into a JSON file.
 
 This is the second project in a pair. I first built [User Configuration Manager](https://github.com/DjWozz/User-Configuration-Manager) with plain functions, then rebuilt the same load/edit/save idea around a class.
